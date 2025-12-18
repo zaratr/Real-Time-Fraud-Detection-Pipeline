@@ -1,0 +1,7 @@
+CREATE TABLE fraud_alerts (
+    id SERIAL PRIMARY KEY,
+    transaction_id VARCHAR(255) NOT NULL,
+    amount DOUBLE PRECISION,
+    score DOUBLE PRECISION,
+    timestamp TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
