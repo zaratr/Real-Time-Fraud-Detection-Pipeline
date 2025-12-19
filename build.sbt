@@ -12,3 +12,4 @@ libraryDependencies ++= Seq(
   "org.apache.spark" %% "spark-streaming" % sparkVersion,
   "org.postgresql" % "postgresql" % "42.6.0"
 )
+
