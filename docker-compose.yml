@@ -12,17 +12,58 @@ services:
     networks:
       - pipeline-net
 
+  # MinIO provides S3-compatible object storage for local Iceberg development.
+  # In production replace with S3 / GCS / ADLS and point warehouse at the bucket.
+  minio:
+    image: minio/minio:latest
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: minioadmin
+      MINIO_ROOT_PASSWORD: minioadmin
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    networks:
+      - pipeline-net
+
+  # One-shot bucket initialiser — creates the iceberg-warehouse bucket on startup.
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      - minio
+    entrypoint: >
+      /bin/sh -c "
+        mc alias set local http://minio:9000 minioadmin minioadmin &&
+        mc mb --ignore-existing local/iceberg-warehouse &&
+        echo 'bucket ready'
+      "
+    networks:
+      - pipeline-net
+
   app:
     build: .
     volumes:
       - .:/app
     working_dir: /app
+    environment:
+      # Point Iceberg HadoopCatalog at MinIO (S3-compatible)
+      AWS_ACCESS_KEY_ID: minioadmin
+      AWS_SECRET_ACCESS_KEY: minioadmin
+      AWS_REGION: us-east-1
+      ICEBERG_WAREHOUSE: s3a://iceberg-warehouse/
+      # Override S3 endpoint to local MinIO
+      SPARK_EXTRA_CLASSPATH: /app/target/scala-2.12/*.jar
     depends_on:
       - postgres
+      - minio-init
     networks:
       - pipeline-net
-    # Keep container running to execute commands
     command: tail -f /dev/null
+
+volumes:
+  minio-data:
 
 networks:
   pipeline-net:
