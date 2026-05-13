@@ -1,6 +1,8 @@
 # Real-Time Fraud Detection Pipeline
 
-Streaming fraud detection pipeline built on Apache Spark, refactored in 2026 to adopt **Apache Iceberg zero-ETL** architecture — compute engines query the same Parquet files in object storage directly without data movement.
+Streaming fraud detection pipeline on Apache Spark, refactored in 2026 to the **Apache Iceberg zero-ETL** standard — a single write to object storage is queried directly by Spark, Snowflake, Athena, DuckDB, and Flink without any data movement or pipeline duplication.
+
+**Skills demonstrated:** Apache Spark · Apache Iceberg (zero-ETL, time-travel, schema evolution, MERGE INTO) · Scala · streaming pipelines · cloud object storage · multi-engine data architecture
 
 ## Architecture
 
