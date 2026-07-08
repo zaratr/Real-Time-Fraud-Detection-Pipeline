@@ -1,0 +1,26 @@
+# SBT / Scala build output
+target/
+project/target/
+project/project/
+*.class
+*.jar
+
+# SBT / Scala meta
+.bloop/
+.bsp/
+.metals/
+project/.bloop/
+project/files.sbt
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local data / logs
+*.log
+data/raw/
